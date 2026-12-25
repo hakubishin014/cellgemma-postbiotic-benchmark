@@ -1,0 +1,25 @@
+panel_group,label,spearman_r,top200_sign_acc
+temporal,EpOCs 1h vs 24h,0.0033106008411016,0.39
+temporal,EpOCs 3h vs 24h,0.4747486592876481,0.875
+temporal,EpOCs 6h vs 24h,0.6164533032596733,0.94
+temporal,d-EpOCs 1h vs 24h,0.2022280874100234,0.695
+temporal,d-EpOCs 3h vs 24h,0.4765661538451134,0.895
+temporal,d-EpOCs 6h vs 24h,0.6524304648947912,0.975
+rnaseq_concordance,EpOCs 24h vs iPSC 10mM,0.1452715940873645,0.65
+rnaseq_concordance,EpOCs 24h vs iPSC 1mM,0.3551327218108524,0.855
+rnaseq_concordance,EpOCs 24h vs HCT116 24h,0.3038510989909063,0.73
+rnaseq_concordance,EpOCs 24h vs HCT116 HPLM,0.265683037606257,0.68
+rnaseq_concordance,EpOCs 24h vs iPSC 10mM,0.3373954243494588,0.545
+rnaseq_concordance,EpOCs 24h vs iPSC 1mM,0.3451327937872666,0.63
+rnaseq_concordance,EpOCs 24h vs HCT116 24h,0.5673691371295694,0.945
+rnaseq_concordance,EpOCs 24h vs HCT116 HPLM,0.5072695223158437,0.935
+rnaseq_concordance,d-EpOCs 24h vs iPSC 10mM,0.0990278792914989,0.56
+rnaseq_concordance,d-EpOCs 24h vs iPSC 1mM,0.3439071334727755,0.815
+rnaseq_concordance,d-EpOCs 24h vs HCT116 24h,0.2848443830740844,0.77
+rnaseq_concordance,d-EpOCs 24h vs HCT116 HPLM,0.2536358119492881,0.74
+rnaseq_concordance,d-EpOCs 24h vs iPSC 10mM,0.4598798580924089,0.8
+rnaseq_concordance,d-EpOCs 24h vs iPSC 1mM,0.2855031537992739,0.77
+rnaseq_concordance,d-EpOCs 24h vs HCT116 24h,0.4343427271481853,0.875
+rnaseq_concordance,d-EpOCs 24h vs HCT116 HPLM,0.4621362466661423,0.865
+collision,"HCT116 6h Acetate
+(vs 24h prior)",-0.6613723208043633,0.1266666666666666

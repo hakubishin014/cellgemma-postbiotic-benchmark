@@ -1,0 +1,77 @@
+# Frozen Official Prompt & Inference Configuration for google/cellgemma-e4b
+# Audited against Hugging Face google/cellgemma-e4b (README.md, config.json, generation_config.json) on 2026-12-04.
+# Do NOT alter preamble, newline delimiters, turn structure, or preprocessing constraints.
+
+model:
+  model_id: "google/cellgemma-e4b"
+  license: "apache-2.0"
+  gated: false
+  architecture: "Gemma4ForCausalLM"
+  model_type: "gemma4_text"
+  vocab_size: 282240
+  dtype: "bfloat16"
+  transformers_built_version: "5.18.0.dev0"
+
+prompt_constraints:
+  system_prompt_allowed: false
+  thinking_mode_allowed: false
+  add_special_tokens: false
+
+# Exact verbatim official preamble (README.md lines 187-193)
+preamble: >-
+  Examine how the single-cell sample, captured in 'Source:', responds
+  transcriptionally to the perturbation under the stated experimental
+  conditions. You are given the dataset-wide average prediction in 'Mean
+  Global prediction:' and you need to predict the residual from that mean
+  to the true final expression.
+
+# Exact official body structure (README.md lines 213-219):
+# Double newlines (\n\n) between preamble, perturbation, Source, Mean Global prediction;
+# Single newline before "Target: " (with trailing space, no trailing newline before <turn|>).
+prompt_body_template: "{preamble}\n\n{perturbation_description}\n\nSource: {source_genes}\n\nMean Global prediction: {mean_global_genes}\nTarget: "
+
+# Exact Gemma 4 non-conversational turn wrapper (README.md line 226)
+turn_wrapper_template: "<bos><|turn>user\n{prompt}<turn|>\n<|turn>model\n"
+eot_token: "<turn|>"
+
+perturbation_templates:
+  small_molecule: "Drug name: {name}\nDrug SMILES: {smiles}\nConcentration: {concentration}"
+  gene_knockdown: "Gene knockdown: {kg_sentence}"
+  cytokine: "{gene_symbol} {kg_sentence}"
+
+bundled_decoders:
+  small_molecule: ["tahoe", "l1000", "emeraldbay", "sciplex"]
+  crispr: ["hepg2", "jurkat", "k562", "rpe1", "vcc", "norman"]
+  cytokine_clinical: ["parse", "dong", "tisch"]
+
+preprocessing:
+  gene_id_format: "HGNC_UPPER"
+  protein_coding_only: true
+  library_size_target_sum: 10000.0
+  log_transform: "log1p"
+  top_k_genes: 1000
+  exclude_zero_expression_genes: true
+  mean_global_formula: "max(0, control + mean_delta_global)"
+  min_cells_per_pseudobulk: 30
+  pseudobulk_grouping: ["cohort", "donor_id", "state", "cell_type"]
+
+# Official evaluation sampling parameters (README.md lines 221-242, 315-320)
+# Note: generation_config.json defaults to temperature=1.0, top_k=64, top_p=0.95;
+# evaluation explicitly overrides do_sample=True, temperature=0.7, max_new_tokens=8192,
+# and eos_token_id=[tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids("<turn|>")].
+generation:
+  do_sample: true
+  temperature: 0.7
+  max_new_tokens: 8192
+  eos_tokens: ["eos_token", "<turn|>"]
+  screening_repeats: 3
+  atlas_repeats: 5
+  consensus_min_recall: 0.60
+
+evaluation:
+  primary_metric: "decoder_independent_rank_residual_deg"
+  secondary_metric: "expression_decoder_auxiliary"
+
+idempotency:
+  flush_every_n_prompts: 100
+  resume_key_fields: ["cohort", "donor_id", "state", "cell_type", "compound", "seed"]

@@ -1,0 +1,26 @@
+[project]
+name = "cellgemma-gut-atlas"
+version = "0.1.0"
+description = "Cell-context-dependent in silico perturbation atlas of gut microbial metabolites across IBD using CellGemma"
+readme = "docs/RESEARCH_PLAN.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=15.0",
+    "scipy>=1.11",
+    "rdkit>=2023.9",
+    "pydeseq2>=0.4.12",
+    "statsmodels>=0.14",
+    "xlrd>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

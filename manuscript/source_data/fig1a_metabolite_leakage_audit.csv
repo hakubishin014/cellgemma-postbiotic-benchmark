@@ -1,0 +1,4 @@
+tier,count,examples
+Tier 1: Exact In-Dist,5,"IPA, LCA, DCA, L-Lactate, Spermidine"
+Tier 2: Stereoisomer Trap,2,"isoalloLCA (vs LCA), UDCA (vs CDCA)"
+Tier 3: Strict Zero-Shot,13,"Butyrate, Propionate, Acetate, Valerate, ILA, UroA"

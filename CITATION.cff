@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark, please cite it as below."
+title: "Chemical Input Decoupling and Zero-Shot Collapse in CellGemma: A Leakage-Aware Diagnostic Benchmark of Gut Microbial Metabolites"
+type: software
+version: 1.0.0
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/hakubishin014/cellgemma-postbiotic-benchmark"
+authors:
+  - family-names: Kato
+    given-names: Sora
+    orcid: "https://orcid.org/0009-0006-7824-3266"
+    affiliation: "Graduate School of Human Sciences, Waseda University"
+  - family-names: Nishimura
+    given-names: Shoji
+    orcid: "https://orcid.org/0000-0001-5975-2002"
+    affiliation: "Faculty of Human Sciences, Waseda University"
+    email: "kickaha@waseda.jp"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25081809"
+    description: "Zenodo Dataset Archive (2,560 inference outputs, Split-Control manifests, and evaluation tables)"

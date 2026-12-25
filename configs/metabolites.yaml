@@ -1,0 +1,263 @@
+# Gut Microbial Metabolite Perturbation Panel (20 Metabolites + 4 Controls)
+# All SMILES strings are canonical isomeric SMILES verified with RDKit.
+# in_distribution_status will be populated in Phase 0 Task 0.3 (Tahoe / L1000 / SciPlex lookup).
+
+panel_version: "1.0"
+expected_counts:
+  metabolites: 20
+  controls: 4
+
+metabolites:
+  # --- Short-Chain Fatty Acids (SCFA, n=4) ---
+  - id: "butyrate"
+    name: "Butyric acid"
+    category: "SCFA"
+    role: "metabolite"
+    smiles: "CCCC(=O)O"
+    physiological_conc_uM: 5000.0
+    producer_taxa: ["Faecalibacterium prausnitzii", "Roseburia intestinalis", "Eubacterium rectale"]
+    target_receptors: ["FFAR2", "FFAR3", "HCAR2", "HDAC1", "HDAC2", "HDAC3", "SLC16A1"]
+    in_distribution_status: "zero_shot"
+
+  - id: "propionate"
+    name: "Propionic acid"
+    category: "SCFA"
+    role: "metabolite"
+    smiles: "CCC(=O)O"
+    physiological_conc_uM: 5000.0
+    producer_taxa: ["Bacteroides spp.", "Akkermansia muciniphila", "Veillonella spp."]
+    target_receptors: ["FFAR2", "FFAR3", "HDAC1", "HDAC2"]
+    in_distribution_status: "zero_shot"
+
+  - id: "acetate"
+    name: "Acetic acid"
+    category: "SCFA"
+    role: "metabolite"
+    smiles: "CC(=O)O"
+    physiological_conc_uM: 10000.0
+    producer_taxa: ["Bifidobacterium spp.", "Akkermansia muciniphila", "Blautia spp."]
+    target_receptors: ["FFAR2", "FFAR3"]
+    in_distribution_status: "zero_shot"
+
+  - id: "valerate"
+    name: "Valeric acid"
+    category: "SCFA"
+    role: "metabolite"
+    smiles: "CCCCC(=O)O"
+    physiological_conc_uM: 1000.0
+    producer_taxa: ["Megasphaera elsdenii", "Oscillibacter spp."]
+    target_receptors: ["FFAR2", "FFAR3", "HDAC1", "HDAC2"]
+    in_distribution_status: "zero_shot"
+
+  # --- Tryptophan / Indole Metabolites (n=5) ---
+  - id: "ipa"
+    name: "Indole-3-propionic acid"
+    category: "tryptophan_metabolite"
+    role: "metabolite"
+    smiles: "O=C(O)CCc1c[nH]c2ccccc12"
+    physiological_conc_uM: 50.0
+    producer_taxa: ["Clostridium sporogenes", "Peptostreptococcus anaerobius"]
+    target_receptors: ["AHR", "NR1I2"]
+    in_distribution_status: "in_distribution (l1000)"
+
+  - id: "iaa"
+    name: "Indole-3-acetic acid"
+    category: "tryptophan_metabolite"
+    role: "metabolite"
+    smiles: "O=C(O)Cc1c[nH]c2ccccc12"
+    physiological_conc_uM: 50.0
+    producer_taxa: ["Bacteroides thetaiotaomicron", "Bifidobacterium spp.", "Lactobacillus spp."]
+    target_receptors: ["AHR"]
+    in_distribution_status: "zero_shot"
+
+  - id: "i3a"
+    name: "Indole-3-carboxaldehyde"
+    category: "tryptophan_metabolite"
+    role: "metabolite"
+    smiles: "O=Cc1c[nH]c2ccccc12"
+    physiological_conc_uM: 50.0
+    producer_taxa: ["Lactobacillus reuteri", "Lactobacillus johnsonii"]
+    target_receptors: ["AHR"]
+    in_distribution_status: "zero_shot"
+
+  - id: "ila"
+    name: "Indole-3-lactic acid"
+    category: "tryptophan_metabolite"
+    role: "metabolite"
+    smiles: "O=C(O)C(O)Cc1c[nH]c2ccccc12"
+    physiological_conc_uM: 50.0
+    producer_taxa: ["Bifidobacterium longum subsp. infantis", "Lactobacillus spp."]
+    target_receptors: ["AHR", "HCAR3"]
+    in_distribution_status: "zero_shot"
+
+  - id: "kynurenic_acid"
+    name: "Kynurenic acid"
+    category: "tryptophan_metabolite"
+    role: "metabolite"
+    smiles: "O=C(O)c1cc(=O)c2ccccc2[nH]1"
+    physiological_conc_uM: 20.0
+    producer_taxa: ["Host-microbial kynurenine pathway", "Escherichia coli"]
+    target_receptors: ["GPR35", "AHR"]
+    in_distribution_status: "zero_shot"
+
+  # --- Secondary Bile Acids (n=5) ---
+  - id: "lca"
+    name: "Lithocholic acid"
+    category: "secondary_bile_acid"
+    role: "metabolite"
+    smiles: "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3CC[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C"
+    physiological_conc_uM: 50.0
+    producer_taxa: ["Clostridium scindens", "Clostridium hylemonae"]
+    target_receptors: ["GPBAR1", "NR1H4", "VDR", "NR1I2"]
+    in_distribution_status: "in_distribution (l1000)"
+
+  - id: "3_oxolca"
+    name: "3-Oxolithocholic acid"
+    category: "secondary_bile_acid"
+    role: "metabolite"
+    smiles: "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3CC[C@@H]4CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C"
+    physiological_conc_uM: 20.0
+    producer_taxa: ["Eggerthella lenta", "Gordonibacter pamelaeae"]
+    target_receptors: ["RORC", "NR1H4", "GPBAR1"]
+    in_distribution_status: "zero_shot"
+
+  - id: "isoallolca"
+    name: "Isoallolithocholic acid"
+    category: "secondary_bile_acid"
+    role: "metabolite"
+    smiles: "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3CC[C@H]4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C"
+    physiological_conc_uM: 20.0
+    producer_taxa: ["Odoribacteraceae spp.", "Parabacteroides merdae"]
+    target_receptors: ["NR4A1", "GPBAR1"]
+    in_distribution_status: "in_distribution (l1000)"
+
+  - id: "dca"
+    name: "Deoxycholic acid"
+    category: "secondary_bile_acid"
+    role: "metabolite"
+    smiles: "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3CC[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3C[C@H](O)[C@]12C"
+    physiological_conc_uM: 100.0
+    producer_taxa: ["Clostridium scindens", "Clostridium hiranonis"]
+    target_receptors: ["GPBAR1", "NR1H4"]
+    in_distribution_status: "in_distribution (l1000)"
+
+  - id: "udca"
+    name: "Ursodeoxycholic acid"
+    category: "secondary_bile_acid"
+    role: "metabolite"
+    smiles: "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3[C@@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C"
+    physiological_conc_uM: 100.0
+    producer_taxa: ["Ruminococcus gnavus", "Clostridium absonum"]
+    target_receptors: ["GPBAR1", "NR1H4", "NR3C1"]
+    in_distribution_status: "in_distribution (l1000)"
+
+  # --- Other Functional Gut Metabolites (n=6) ---
+  - id: "l_lactate"
+    name: "L-Lactic acid"
+    category: "organic_acid"
+    role: "metabolite"
+    smiles: "C[C@H](O)C(=O)O"
+    physiological_conc_uM: 2000.0
+    producer_taxa: ["Lactobacillus spp.", "Bifidobacterium spp."]
+    target_receptors: ["HCAR1"]
+    in_distribution_status: "in_distribution (tahoe)"
+
+  - id: "succinate"
+    name: "Succinic acid"
+    category: "organic_acid_proinflammatory_comparator"
+    role: "metabolite"
+    smiles: "O=C(O)CCC(=O)O"
+    physiological_conc_uM: 1000.0
+    producer_taxa: ["Bacteroides spp.", "Prevotella copri"]
+    target_receptors: ["SUCNR1"]
+    in_distribution_status: "zero_shot"
+
+  - id: "putrescine"
+    name: "Putrescine"
+    category: "polyamine"
+    role: "metabolite"
+    smiles: "NCCCCN"
+    physiological_conc_uM: 200.0
+    producer_taxa: ["Bacteroides spp.", "Fusobacterium spp."]
+    target_receptors: ["SLC22A1", "EIF5A_pathway"]
+    in_distribution_status: "zero_shot"
+
+  - id: "spermidine"
+    name: "Spermidine"
+    category: "polyamine"
+    role: "metabolite"
+    smiles: "NCCCCNCCCN"
+    physiological_conc_uM: 100.0
+    producer_taxa: ["Bacteroides thetaiotaomicron", "Ruminococcaceae spp."]
+    target_receptors: ["EP300", "EIF5A"]
+    in_distribution_status: "in_distribution (l1000)"
+
+  - id: "gaba"
+    name: "Gamma-aminobutyric acid"
+    category: "neuroactive_metabolite"
+    role: "metabolite"
+    smiles: "NCCCC(=O)O"
+    physiological_conc_uM: 100.0
+    producer_taxa: ["Bacteroides fragilis", "Lactobacillus brevis", "Bifidobacterium dentium"]
+    target_receptors: ["GABBR1", "GABBR2", "GABRA1"]
+    in_distribution_status: "zero_shot"
+
+  - id: "urolithin_a"
+    name: "Urolithin A"
+    category: "polyphenol_metabolite"
+    role: "metabolite"
+    smiles: "O=c1oc2cc(O)ccc2c2ccc(O)cc12"
+    physiological_conc_uM: 25.0
+    producer_taxa: ["Gordonibacter urolithinfaciens", "Ellagibacter isourolithinifaciens"]
+    target_receptors: ["AHR", "PINK1_PRKN_mitophagy"]
+    in_distribution_status: "zero_shot"
+
+# --- Mandatory Experimental Controls (n=4) ---
+controls:
+  - id: "vorinostat"
+    name: "Vorinostat (SAHA)"
+    category: "control"
+    role: "control"
+    control_type: "positive"
+    smiles: "O=C(CCCCCCC(=O)Nc1ccccc1)NO"
+    physiological_conc_uM: 5.0
+    producer_taxa: []
+    target_receptors: ["HDAC1", "HDAC2", "HDAC3", "HDAC6"]
+    in_distribution_status: "in_distribution (l1000)"
+    description: "Positive control pan-HDAC inhibitor for butyrate/SCFA benchmark"
+
+  - id: "dmso"
+    name: "Dimethyl sulfoxide"
+    category: "control"
+    role: "control"
+    control_type: "negative"
+    smiles: "CS(C)=O"
+    physiological_conc_uM: 1000.0
+    producer_taxa: []
+    target_receptors: []
+    in_distribution_status: "zero_shot"
+    description: "Negative vehicle control"
+
+  - id: "random_smiles_control"
+    name: "N,N,2,4-Tetramethylpentanamide (Structure-Shuffle Decoy)"
+    category: "control"
+    role: "control"
+    control_type: "structure_shuffle"
+    smiles: "CC(C)CC(C)C(=O)N(C)C"
+    physiological_conc_uM: 50.0
+    producer_taxa: []
+    target_receptors: []
+    in_distribution_status: "zero_shot"
+    description: "Chemically inert structure-shuffled SMILES decoy control"
+
+  - id: "cell_context_null"
+    name: "Cell-Context-Null (Source Gene Rank Shuffle)"
+    category: "control"
+    role: "control"
+    control_type: "cell_context_null"
+    smiles: null
+    physiological_conc_uM: null
+    producer_taxa: []
+    target_receptors: []
+    in_distribution_status: "not_applicable"
+    description: "Null context control: permutes Source top-1000 gene ordering at prompt construction"

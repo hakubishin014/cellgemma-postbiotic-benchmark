@@ -1,0 +1,199 @@
+# Confirmed Data Route Configuration (Phase 0 Task 0.1, Task 0.2 & Task 0.3 Primary-Source Audit)
+route: "B"
+route_description: "Full open-access human IBD atlas (Healthy / UC / Inflammatory CD / Fibrostenotic CD)"
+
+# External storage boundaries (strictly outside Git repository)
+storage:
+  raw_data_dir: "data/"
+  drive_dir: "/content/drive/MyDrive/cellgemma_gut/"
+  colab_work_dir: "/content/work/"
+
+# 1. External Experimental Benchmarks (Gate 1 Ground Truth — Verified Open GEO RNA-seq + Orthogonal Array)
+# Replaced E-MTAB-7860, E-MTAB-9731, E-MTAB-10832 after BioStudies primary-source audit (see excluded_cohorts).
+external_benchmarks:
+  - accession: "GSE200309"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200309"
+    study: "Human iPSC-derived intestinal epithelial layers + SCFAs (n=21)"
+    tissue_model: "iPSC-derived human intestinal epithelial cell layers"
+    perturbations: ["butyrate (1 mM, 10 mM)", "propionate (1 mM, 10 mM)", "acetate (1 mM, 10 mM)", "water control (24h)"]
+    assay: "Bulk RNA-seq"
+    access: "Open (GEO direct supplementary download)"
+    format: "Gene-level raw count matrix (GSE200309_TxImport.GeneLevel.counts.GEO.txt.gz)"
+    supplementary_urls:
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200309/suppl/GSE200309_TxImport.GeneLevel.counts.GEO.txt.gz"
+    role: "Gate 1 primary benchmark (dose-dependent SCFA response across butyrate, propionate, acetate)"
+
+  - accession: "GSE298547"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE298547"
+    study: "SCFAs & HDAC inhibitors in human colonic epithelial/CRC cells (n=87)"
+    tissue_model: "Human Caco-2 and HCT-116 colonic epithelial cell lines"
+    perturbations: ["butyrate", "propionate", "SCFAs (6h & 24h)", "HDAC / p300/CBP inhibitors"]
+    assay: "Bulk RNA-seq (+ companion ChIP-seq)"
+    access: "Open (GEO direct supplementary download)"
+    format: "Raw count CSV matrices (Caco-2/HCT116 butyrate, SCFA panel, HDAC inhibitor panel)"
+    supplementary_urls:
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE298nnn/GSE298547/suppl/GSE298547_RNAseq_HCT116_Caco2_butyrate_figS4_counts.csv.gz"
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE298nnn/GSE298547/suppl/GSE298547_RNAseq_HCT116_DMEM_6hr_SCFAs_fig3_counts.csv.gz"
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE298nnn/GSE298547/suppl/GSE298547_RNAseq_HCT116_inhibitors_fig4_counts.csv.gz"
+    role: "Gate 1 primary benchmark (Caco-2 butyrate + direct SCFA vs HDAC inhibitor positive-control comparison)"
+
+  - accession: "GSE198478"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198478"
+    study: "Butyrate and/or secondary bile acids in human colonic T84 cells (n=24, 6 replicates/arm)"
+    tissue_model: "Human colonic epithelial T84 cell line"
+    perturbations: ["butyrate (5 mM)", "secondary bile acids (LCA + DCA + UDCA, 50 uM each)", "butyrate + bile acids combination", "vehicle control"]
+    assay: "Bulk RNA-seq"
+    access: "Open (GEO direct supplementary download)"
+    format: "Raw featureCounts TSV matrix (GSE198478_gene_id_featureCounts_copy.tsv.gz)"
+    supplementary_urls:
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE198nnn/GSE198478/suppl/GSE198478_gene_id_featureCounts_copy.tsv.gz"
+    role: "Gate 1 primary benchmark (butyrate vs secondary bile acids LCA/DCA/UDCA)"
+
+  - accession: "GSE312490"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312490"
+    study: "Urolithin A in human intestinal enteroids under inflammatory challenge (n=44)"
+    tissue_model: "Primary human neonatal intestinal enteroids (NEC-in-a-Dish)"
+    perturbations: ["urolithin A (100 uM)", "0.1% DMSO vehicle", "dysbiotic inflammatory bacterial challenge"]
+    assay: "Bulk RNA-seq"
+    access: "Open (GEO direct supplementary download)"
+    format: "Raw count matrix (GSE312490_raw_counts_all_samples.txt.gz)"
+    supplementary_urls:
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312490/suppl/GSE312490_raw_counts_all_samples.txt.gz"
+    role: "Gate 1 primary benchmark (primary human enteroids: metabolite + inflammatory context)"
+
+  - accession: "GSE228409"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE228409"
+    study: "Indole-3-lactic acid (ILA) + LPS inflammation in human colonic SW480 cells (n=9)"
+    tissue_model: "Human colonic epithelial SW480 cell line"
+    perturbations: ["indole-3-lactic acid (ILA)", "LPS inflammatory challenge"]
+    assay: "Bulk RNA-seq"
+    access: "Open (GEO direct supplementary download)"
+    format: "Processed/count table (GSE228409_IHL.xls.gz)"
+    supplementary_urls:
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE228nnn/GSE228409/suppl/GSE228409_IHL.xls.gz"
+    role: "Gate 1 secondary benchmark (tryptophan/indole metabolite under LPS inflammation)"
+
+  - accession: "GSE135428"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135428"
+    study: "Trapečar et al. (Cell Systems, 2020; PMID 32191873; n=26)"
+    tissue_model: "Human UC gut-liver microphysiological system (MPS) ± circulating CD4+ Treg/Th17 cells"
+    perturbations: ["SCFAs (acetate, propionate, butyrate)", "acute CD4+ Treg/Th17 inflammatory challenge"]
+    assay: "Bulk RNA-seq (RPKM matrix; evaluate via limma-trend on log2(RPKM+1))"
+    access: "Open (GEO direct supplementary download)"
+    format: "RPKM expression matrix (GSE135428_MPS_samples_RPKMs.txt.gz)"
+    supplementary_urls:
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135428/suppl/GSE135428_MPS_samples_RPKMs.txt.gz"
+    role: "Gate 1 inflammatory paradox benchmark (protective vs exacerbating SCFA effect under acute T-cell inflammation)"
+
+  - accession: "GSE123553"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123553"
+    study: "Ferrer-Picón & Salas (Inflamm Bowel Dis, 2020; PMID 31211831; n=95)"
+    tissue_model: "Primary human colonic crypt organoids (EpOCs) & differentiated organoids (d-EpOCs) from 4 non-IBD donors"
+    perturbations: ["butyrate (0.5 mM, 5 mM) at 1h, 3h, 6h, 24h"]
+    assay: "Affymetrix Microarray (GPL20650; evaluate via limma RMA)"
+    access: "Open (GEO CEL raw archive)"
+    format: "Affymetrix CEL files (GSE123553_RAW.tar)"
+    supplementary_urls:
+      - "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE123nnn/GSE123553/suppl/GSE123553_RAW.tar"
+    role: "Gate 1 stem-vs-differentiated colonoid calibration + SLC16A1/ABCG2/ACADS/FFAR2 butyrate-handling audit"
+
+# 2. IBD Discovery Cohorts (Primary Axis: HC / UC / Inflammatory CD — Download deferred until Post-Gate 1 GO)
+discovery_cohorts:
+  - accession: "SCP1884"
+    download_phase: "post_gate1_go"
+    repository: "Broad Single Cell Portal"
+    url: "https://singlecell.broadinstitute.org/single_cell/study/SCP1884"
+    study: "Kong et al. (Immunity, 2023)"
+    sample_summary: "71 CD donors, >720,000 cells (terminal ileum & colon; inflamed / non-inflamed)"
+    access: "Open count matrix download (no application required)"
+    format: "Raw UMI count matrices (.mtx / .tsv) + cell/donor metadata"
+    disease_states: ["CD_inflamed", "CD_non_inflamed"]
+    role: "Primary IBD discovery cohort (CD)"
+
+  - accession: "SCP259"
+    repository: "Broad Single Cell Portal"
+    url: "https://singlecell.broadinstitute.org/single_cell/study/SCP259"
+    study: "Smillie et al. (Cell, 2019)"
+    sample_summary: "18 UC + 12 HC donors, 366,650 cells (colon mucosa)"
+    access: "Open count matrix download (no application required)"
+    format: "Raw UMI sparse matrices (.mtx / barcodes / features) + metadata"
+    disease_states: ["HC", "UC_inflamed", "UC_non_inflamed"]
+    role: "Primary IBD discovery cohort (UC + HC)"
+
+# 3. Fibrostenotic CD Cohort (Primary Axis: Non-inflamed -> Inflamed -> Stricturing)
+fibrostenotic_cd_cohorts:
+  - accession: "SCP2959"
+    repository: "Broad Single Cell Portal (+ Zenodo companion archives)"
+    url: "https://singlecell.broadinstitute.org/single_cell/study/SCP2959/human-cd-fibrosis-study-using-single-cell-and-spatial-data"
+    study: "Kong, Subramanian, Segerstolpe, Smillie, Xavier et al. (Nature Genetics, 2025)"
+    title: "Single-cell and spatial transcriptomics of stricturing Crohn's disease highlights a fibrosis-associated network"
+    sample_summary: "61 samples across stricturing CD, non-stricturing CD, and non-IBD controls"
+    access: "Open count matrix download via SCP2959 & Zenodo (no dbGaP application required for count matrices; raw FASTQ on dbGaP phs003943.v1.p1 is not used)"
+    format: "Annotated raw UMI AnnData (.h5ad, e.g., Cleaned_raw_annotated_object_LK.v2.h5ad) + cell/donor metadata"
+    companion_urls:
+      - "https://doi.org/10.5281/zenodo.14509802"
+      - "https://doi.org/10.5281/zenodo.13625631"
+      - "https://doi.org/10.5281/zenodo.15212391"
+      - "https://github.com/LJ-Kong/fibrosis_scRNA_stRNA"
+    disease_states: ["HC", "CD_non_stricturing", "CD_stricturing"]
+    role: "Primary fibrostenotic CD cohort (CTHRC1+/POSTN+ myofibroblast & stromal network)"
+
+# 4. Independent External Validation Cohorts (Leave-One-Cohort-Out / LOCO)
+validation_cohorts_loco:
+  - accession: "GSE214695"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214695"
+    study: "IBD single cell data from colonic mucosa"
+    sample_summary: "Same-batch HC, UC, and CD colonic mucosal biopsies"
+    access: "Open (GEO supplementary files)"
+    format: "Raw UMI count matrices (.mtx / .h5 / .tsv) + sample metadata"
+    disease_states: ["HC", "UC", "CD"]
+    role: "Independent LOCO validation"
+
+  - accession: "GSE266616"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266616"
+    study: "Mucosal cellular landscape of CD (terminal ileum & ascending colon)"
+    sample_summary: "CD & HC biopsies across inflamed, adjacent-to-inflamed, non-inflamed, and non-IBD control states"
+    access: "Open (GEO supplementary files)"
+    format: "Raw UMI count matrices + metadata"
+    disease_states: ["HC", "CD_non_inflamed", "CD_inflamed"]
+    role: "Independent LOCO validation"
+
+  - accession: "GSE255722"
+    repository: "NCBI GEO"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255722"
+    study: "Paired CD ileum lamina propria and ileal-draining mesentery scRNA-seq"
+    sample_summary: "Paired inflamed and non-inflamed CD ileum & mesentery surgical samples"
+    access: "Open (GEO supplementary files)"
+    format: "Raw UMI count matrices + metadata"
+    disease_states: ["CD_non_inflamed", "CD_inflamed"]
+    role: "Independent LOCO validation (ileal & mesenteric immune/stromal)"
+
+# 5. Explicitly Excluded Datasets (Audited in Task 0.1 - Task 0.3)
+excluded_cohorts:
+  - accession: "E-MTAB-7860"
+    repository: "ArrayExpress / BioStudies"
+    reason: "Task 0.3 BioStudies audit: baseline UC/control biopsies, crypts, and organoids only — no butyrate or TNF-alpha perturbation and no direct count matrix in BioStudies"
+  - accession: "E-MTAB-9731"
+    repository: "ArrayExpress / BioStudies"
+    reason: "Task 0.3 BioStudies audit: UC colonic biopsies (healed vs non-healed) only — no organoids, no butyrate, no TNF-alpha perturbation"
+  - accession: "E-MTAB-10832"
+    repository: "ArrayExpress / BioStudies"
+    reason: "Task 0.3 BioStudies audit: UC/control organoid monolayers stimulated with whole fecal microbiota — undefined complex mixture unsuitable for chemically defined SMILES benchmark"
+  - accession: "GSE294276"
+    repository: "NCBI GEO"
+    reason: "Task 0.3 GEO audit: HCT116 xenograft in mouse model (3-oxo-LCA) rather than human ex vivo/in vitro epithelial perturbation"
+  - accession: "EGAD50000000559"
+    repository: "EGA"
+    reason: "Controlled access requiring EGA data access committee approval"
+  - accession: "HRA004266 / HRA002993 / HRA006505"
+    repository: "GSA-Human"
+    reason: "Controlled access HSCR datasets excluded in Task 0.1 (Route B selected)"

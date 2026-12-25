@@ -1,0 +1,48 @@
+# Raw & processed single-cell / sequencing data
+*.h5ad
+*.h5
+*.mtx
+*.mtx.gz
+*.parquet
+*.jsonl
+*.jsonl.gz
+*.tsv.gz
+*.csv.gz
+*.loom
+*.rds
+*.fastq
+*.fastq.gz
+*.bam
+*.bai
+data/
+raw_data/
+outputs/
+
+# Model weights & checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+models/
+checkpoints/
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local environment files
+.env
+.env.*
+
+# Notebooks & OS artifacts
+.ipynb_checkpoints/
+.DS_Store
+*.swp
